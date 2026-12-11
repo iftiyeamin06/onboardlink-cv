@@ -34,6 +34,22 @@
         Sign In
       </button>
     </form>
+
+    <div class="mt-6 flex items-center gap-3" aria-hidden="true">
+      <span class="h-px flex-1 bg-slate-200"></span>
+      <span class="text-xs font-medium uppercase tracking-wide text-slate-400">or</span>
+      <span class="h-px flex-1 bg-slate-200"></span>
+    </div>
+
+    <!-- One-click demo access for reviewers: posts the seeded demo credentials to the same login endpoint. -->
+    <form action="/api/auth/login" method="POST" class="mt-4">
+      <input type="hidden" name="email" value="admin@demo.com">
+      <input type="hidden" name="password" value="password123">
+      <button type="submit" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-bold text-slate-700 shadow-sm hover:bg-slate-50 active:scale-[0.98] transition-all duration-200">
+        Demo login
+      </button>
+      <p class="mt-2 text-center text-xs text-slate-400">One click — signs in as admin@demo.com, no typing needed.</p>
+    </form>
   </main>
 
 </body>

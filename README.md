@@ -25,6 +25,8 @@ OnboardLink is a multi-tenant client-onboarding platform for solo agencies and f
 |---|---|---|
 | Platform admin (seeded) | `admin@demo.com` | `password123` |
 
+…or skip typing entirely: the sign-in page has a one-click **Demo login** button pre-filled with these credentials.
+
 ⚠️ Demo-only credentials and tokens. Rotate the admin password (see Deployment) before any real use.
 
 The admin workspace is seeded with sample agencies and clients so the dashboard shows a populated, working system — submit the client form above and your own entry appears at the top, with its email notification flipping from **Pending** to **Sent** within seconds.
