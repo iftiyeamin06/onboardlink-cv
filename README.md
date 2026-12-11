@@ -12,8 +12,9 @@
 
 OnboardLink is a multi-tenant client-onboarding platform for solo agencies and freelancers. Each client gets one unguessable link — `/w/:token` — with the agency's branding, a JSON-driven checklist (questions, asset links, acknowledgments, deposit button), live progress, and one-tap submission. Agencies get a JWT-protected admin view of every submission, plus a reliable email notification queued through a database outbox.
 
-> 📸 _TODO: drop a 30s demo GIF here (client form → submit → admin "Sent" badge)._
-> 📸 _TODO: screenshot of `/admin/submissions` showing the submission cards and status pills._
+![Client onboarding form filled in by a client](public/screenshot-form.jpg)
+
+![Admin submissions dashboard with stat cards and submission cards](public/screenshot-admin.jpg)
 
 ## 🔗 Live Demo & Credentials
 
