@@ -54,6 +54,6 @@ test('admin submissions table shows the Email Status column', async () => {
   const html = await (await fetch(`${base}/admin/submissions`, {
     headers: { authorization: `Bearer ${token}` },
   })).text();
-  assert.match(html, /Email Status/);
-  assert.match(html, /Sent/); // queued + processed by the worker test above
+  assert.match(html, /Awaiting delivery/);
+  assert.match(html, /Email sent/); // queued + processed by the worker test above
 });
