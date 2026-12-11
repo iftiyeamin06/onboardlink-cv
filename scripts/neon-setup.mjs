@@ -79,7 +79,7 @@ try {
     "SELECT count(*)::int AS n FROM information_schema.tables WHERE table_schema = 'public'",
   );
   const admin = await client.query("SELECT email, role FROM users WHERE email = 'admin@demo.com'");
-  const page = await client.query("SELECT token, client_name FROM onboarding_pages WHERE token = 'demo-client-token'");
+  const page = await client.query("SELECT token, client_name FROM onboarding_pages WHERE token = 'bloom-and-co-onboarding'");
   console.log(`Tables in public schema: ${tables.rows[0].n}`);
   console.log(`Seeded admin: ${admin.rows[0]?.email} (${admin.rows[0]?.role})`);
   console.log(`Seeded demo page: ${page.rows[0]?.token} for ${page.rows[0]?.client_name}`);

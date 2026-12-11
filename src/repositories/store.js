@@ -7,17 +7,31 @@ import { defaultTemplate } from '../templates/defaultTemplate.js';
 // Upgrade/remove the fixture once the Render database is provisioned — seed.sql
 // is the same fixture, so behaviour should match.
 const fixtureAgency = {
-  id: 1, name: 'Demo Studio', contact_email: 'hello@demo-studio.example',
+  id: 1, name: 'Northbeam Studio', contact_email: 'hello@northbeamstudio.com',
   logo_url: null, accent_color: '#2563eb',
-  read_token: 'demo-agency-read-token',
+  read_token: 'northbeam-read-token',
 };
 const fixturePages = [{
-  id: 1, agency_id: 1, client_name: 'Alex Client', client_email: 'alex@example.com',
-  token: 'demo-client-token', status: 'sent', steps_json: defaultTemplate,
+  id: 1, agency_id: 1, client_name: 'Sarah Mitchell', client_email: 'sarah@bloomandco.com',
+  token: 'bloom-and-co-onboarding', status: 'submitted', steps_json: defaultTemplate,
   deposit_url: 'https://example.com/deposit', drive_url: null,
 }];
-const fixtureSubmissions = []; // { id, page_id, answers_json, submitted_at }
-const fixtureEmailJobs = [];   // { id, type, payload, status, attempts, last_error, created_at }
+// One historical submission so the local admin page looks lived-in, mirroring seed.sql.
+const fixtureSubmissions = [{
+  id: 1, page_id: 1, submitted_at: new Date(Date.now() - 3 * 864e5).toISOString(),
+  answers_json: {
+    'Tell us about your business': 'Bloom & Co. is a neighborhood bakery and café in Portland. We sell cakes, catering and weekend brunch boxes — mostly through Instagram and our website. We\'re hiring Northbeam to redesign the site and online ordering.',
+    'Paste your Google Drive brand folder': 'https://drive.google.com/drive/folders/1bloombrandassets',
+    'Social accounts & access': 'Instagram @bloomandco, Pinterest /bloomandco',
+    'Content access (Docs / Drive / Notion)': '',
+    'I approve the project scope and timeline': 'Yes',
+  },
+}];
+const fixtureEmailJobs = [{
+  id: randomUUID(), type: 'new_submission', status: 'sent', attempts: 1, last_error: null,
+  created_at: new Date(Date.now() - 3 * 864e5).toISOString(),
+  payload: { to: 'hello@northbeamstudio.com', clientName: 'Sarah Mitchell', pageId: 1 },
+}];
 // Pre-seeded demo admin. Hash = bcrypt('password123', 10) — regenerate with:
 // node --input-type=module -e "import bcrypt from 'bcrypt'; console.log(await bcrypt.hash('password123', 10))"
 const fixtureUsers = [{

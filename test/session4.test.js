@@ -48,7 +48,7 @@ test('correct form login sets httpOnly cookie, redirects, and unlocks /admin', a
   const cookie = setCookie.split(';')[0];
   const admin = await fetch(`${base}/admin/submissions`, { headers: { cookie } });
   assert.equal(admin.status, 200);
-  assert.match(await admin.text(), /Signed in as admin/);
+  assert.match(await admin.text(), /Total submissions/);
 
   const logout = await fetch(`${base}/logout`, { ...manual, method: 'POST', headers: { cookie } });
   assert.equal(logout.status, 302);

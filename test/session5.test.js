@@ -6,14 +6,14 @@ import { processEmailQueue } from '../src/workers/emailWorker.js';
 import * as store from '../src/repositories/store.js';
 
 test('submission queues a pending outbox job addressed to the agency', async () => {
-  await processSubmission('demo-client-token', { step_1: 'Outbox test business' });
+  await processSubmission('bloom-and-co-onboarding', { step_1: 'Outbox test business' });
   const pending = await store.getPendingEmailJobs(5);
   assert.equal(pending.length, 1);
   assert.equal(pending[0].type, 'new_submission');
   assert.equal(pending[0].status, 'pending');
   assert.equal(pending[0].attempts, 0);
-  assert.equal(pending[0].payload.to, 'hello@demo-studio.example');
-  assert.equal(pending[0].payload.clientName, 'Alex Client');
+  assert.equal(pending[0].payload.to, 'hello@northbeamstudio.com');
+  assert.equal(pending[0].payload.clientName, 'Sarah Mitchell');
   assert.equal(pending[0].payload.pageId, 1);
 });
 

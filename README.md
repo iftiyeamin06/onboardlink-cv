@@ -18,7 +18,7 @@ OnboardLink is a multi-tenant client-onboarding platform for solo agencies and f
 ## 🔗 Live Demo & Credentials
 
 - **Live demo:** https://onboardlink-cv.onrender.com
-- **Demo client page:** https://onboardlink-cv.onrender.com/w/demo-client-token
+- **Demo client page:** https://onboardlink-cv.onrender.com/w/bloom-and-co-onboarding
 - **Admin:** `/login`
 
 | Role | Email | Password |
@@ -26,6 +26,8 @@ OnboardLink is a multi-tenant client-onboarding platform for solo agencies and f
 | Platform admin (seeded) | `admin@demo.com` | `password123` |
 
 ⚠️ Demo-only credentials and tokens. Rotate the admin password (see Deployment) before any real use.
+
+The admin workspace is seeded with sample agencies and clients so the dashboard shows a populated, working system — submit the client form above and your own entry appears at the top, with its email notification flipping from **Pending** to **Sent** within seconds.
 
 ## ✨ Features
 
@@ -126,7 +128,7 @@ npm run dev                 # or: npm start
 
 Then open:
 
-- Client demo form → http://localhost:3000/w/demo-client-token
+- Client demo form → http://localhost:3000/w/bloom-and-co-onboarding
 - Admin → http://localhost:3000/login (`admin@demo.com` / `password123`)
 - Health check → http://localhost:3000/health
 
@@ -176,7 +178,7 @@ npm test
 2. **Web service** — Render → New Web Service → connect this repo; runtime Node, **build:** `npm install`, **start:** `npm start`.
 3. **Environment** — set `DATABASE_URL` (Neon connection string), `DATABASE_SSL=true`, `JWT_SECRET` (generated above), `NODE_ENV=production`, `RUN_WORKER=true`, `ADMIN_EMAIL=<your inbox>`.
 4. **Secure the seed** — replace the demo admin password: generate a hash with `node --input-type=module -e "import bcrypt from 'bcrypt'; console.log(await bcrypt.hash('YOUR_PASSWORD', 10))"` and `UPDATE users SET password_hash = '<hash>' WHERE email = 'admin@demo.com';`
-5. **Verify end-to-end** — open `/health`, log in at `/login`, submit the demo client form at `/w/demo-client-token`, then confirm the submission appears in `/admin/submissions` with Email Status flipping to **Sent** within ~10 seconds. Replace the Live Demo placeholder link at the top of this README.
+5. **Verify end-to-end** — open `/health`, log in at `/login`, submit the demo client form at `/w/bloom-and-co-onboarding`, then confirm the submission appears in `/admin/submissions` with Email Status flipping to **Sent** within ~10 seconds. Replace the Live Demo placeholder link at the top of this README.
 
 ## 📝 Production notes (honest limitations)
 

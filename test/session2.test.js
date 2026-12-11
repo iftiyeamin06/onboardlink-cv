@@ -27,7 +27,7 @@ before(async () => {
 after(() => server.close());
 
 test('client form renders every step type as a fillable field', async () => {
-  const html = await (await fetch(`${base}/w/demo-client-token`)).text();
+  const html = await (await fetch(`${base}/w/bloom-and-co-onboarding`)).text();
   assert.match(html, /cdn\.tailwindcss\.com/);
   assert.match(html, /<textarea[^>]*name="step_1"/);                 // long_text
   assert.match(html, /<input type="url"[^>]*name="step_2"/);        // paste-a-link (Drive)
@@ -35,6 +35,6 @@ test('client form renders every step type as a fillable field', async () => {
   assert.match(html, /href="https:\/\/example\.com\/deposit"/);     // deposit button
   assert.match(html, /href="https:\/\/example\.com\/welcome-video"/); // preset link
   assert.match(html, /id="progress-bar"/);
-  assert.match(html, /action="\/api\/submit\/demo-client-token"/);  // Session 3 endpoint
-  assert.doesNotMatch(html, /alex@example\.com/);                   // DTO privacy still holds
+  assert.match(html, /action="\/api\/submit\/bloom-and-co-onboarding"/);  // Session 3 endpoint
+  assert.doesNotMatch(html, /sarah@bloomandco\.com/);                   // DTO privacy still holds
 });

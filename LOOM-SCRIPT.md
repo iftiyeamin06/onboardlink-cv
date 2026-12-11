@@ -15,7 +15,7 @@ Before recording: `RUN_WORKER=true`, server running, demo form + login tabs open
 
 ## 0:15–0:45 — The Client Experience
 
-[On screen: navigate to `/w/demo-client-token`. Slowly fill the form — business text, Drive link, check the acknowledgment — progress bar climbing. Click Submit.]
+[On screen: navigate to `/w/bloom-and-co-onboarding`. Slowly fill the form — business text, Drive link, check the acknowledgment — progress bar climbing. Click Submit.]
 
 > This is a client's onboarding page. One unguessable link, the agency's branding, and every step rendered dynamically from a JSON template — no hardcoded forms. Watch the progress bar as I fill it in: business details, a Drive link, the acknowledgment. Submit once, and they've confirmed everything, including the deposit button.
 

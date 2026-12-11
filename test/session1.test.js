@@ -20,8 +20,8 @@ test('default template only uses V1 step types and includes deposit + acknowledg
 });
 
 test('service resolves the demo token and rejects unknown tokens', async () => {
-  const page = await getPublicPage('demo-client-token');
-  assert.equal(page.agencyName, 'Demo Studio');
+  const page = await getPublicPage('bloom-and-co-onboarding');
+  assert.equal(page.agencyName, 'Northbeam Studio');
   assert.equal(page.steps.length, defaultTemplate.length);
   assert.equal(await getPublicPage('nope'), null);
 });
@@ -40,11 +40,11 @@ test('GET /health, / and /w/:token render; bad token is 404', async () => {
 
   const home = await fetch(`${base}/`);
   assert.equal(home.status, 200);
-  assert.match(await home.text(), /demo-client-token/);
+  assert.match(await home.text(), /bloom-and-co-onboarding/);
 
-  const page = await fetch(`${base}/w/demo-client-token`);
+  const page = await fetch(`${base}/w/bloom-and-co-onboarding`);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /Demo Studio/);
+  assert.match(await page.text(), /Northbeam Studio/);
 
   assert.equal((await fetch(`${base}/w/nope`)).status, 404);
 });
