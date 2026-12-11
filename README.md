@@ -17,8 +17,8 @@ OnboardLink is a multi-tenant client-onboarding platform for solo agencies and f
 
 ## 🔗 Live Demo & Credentials
 
-- **Live demo:** https://your-onboardlink.onrender.com _(placeholder — deploy in ~5 minutes with the checklist below)_
-- **Demo client page:** `/w/demo-client-token`
+- **Live demo:** https://onboardlink-cv.onrender.com
+- **Demo client page:** https://onboardlink-cv.onrender.com/w/demo-client-token
 - **Admin:** `/login`
 
 | Role | Email | Password |
