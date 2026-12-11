@@ -1,0 +1,14 @@
+:root { --accent: #111827; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; background: #f9fafb; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+.brand { display: flex; align-items: center; gap: 12px; border-top: 4px solid var(--accent); padding-top: 16px; margin-bottom: 16px; }
+.brand img { max-height: 40px; }
+.brand .muted { display: block; }
+.muted { color: #6b7280; font-size: 0.9em; }
+.steps { padding-left: 20px; }
+.steps li { margin-bottom: 20px; }
+.step-title { font-weight: 600; }
+.badge { font-size: 0.75em; background: #e5e7eb; border-radius: 999px; padding: 2px 8px; }
+.badge.required { background: var(--accent); color: #fff; }
+.btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; }

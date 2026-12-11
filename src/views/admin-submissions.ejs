@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submissions — Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen py-8 px-4">
+
+  <main class="max-w-5xl mx-auto">
+    <h1 class="text-2xl font-bold text-gray-900 mb-1">Submissions</h1>
+    <div class="flex items-center gap-4 mb-6">
+      <p class="text-sm text-gray-500">Signed in as <%= user.role %> (user #<%= user.userId %>). <a class="text-blue-600 hover:underline" href="/">Home</a></p>
+      <form action="/logout" method="POST"><button type="submit" class="rounded-lg bg-gray-900 px-3 py-1.5 text-sm font-semibold text-white hover:opacity-90">Log out</button></form>
+    </div>
+
+    <div class="bg-white rounded-xl shadow overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b bg-gray-50 text-left text-gray-500">
+            <th class="px-4 py-3 font-medium">Submitted</th>
+            <th class="px-4 py-3 font-medium">Client</th>
+            <th class="px-4 py-3 font-medium">Agency</th>
+            <th class="px-4 py-3 font-medium">Status</th>
+            <th class="px-4 py-3 font-medium">Email Status</th>
+            <th class="px-4 py-3 font-medium">Answers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!submissions.length) { %>
+            <tr><td colspan="6" class="px-4 py-6 text-center text-gray-500">No submissions yet. Submit the demo form at <a class="text-blue-600 hover:underline" href="/w/demo-client-token">/w/demo-client-token</a> first.</td></tr>
+          <% } %>
+          <% submissions.forEach(function (s) { %>
+            <tr class="border-b last:border-0 align-top">
+              <td class="px-4 py-3 whitespace-nowrap text-gray-500"><%= new Date(s.submitted_at).toLocaleString() %></td>
+              <td class="px-4 py-3 font-medium text-gray-800"><%= s.client_name %></td>
+              <td class="px-4 py-3 text-gray-600"><%= s.agency_name %></td>
+              <td class="px-4 py-3"><span class="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700"><%= s.status %></span></td>
+              <td class="px-4 py-3">
+                <% if (s.email_status === 'sent') { %>
+                  <span class="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">Sent</span>
+                <% } else if (s.email_status === 'pending') { %>
+                  <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">Pending</span>
+                <% } else if (s.email_status === 'failed') { %>
+                  <span class="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">Failed</span>
+                <% } else { %>
+                  <span class="text-gray-400">—</span>
+                <% } %>
+              </td>
+              <td class="px-4 py-3">
+                <dl class="space-y-1">
+                  <% Object.entries(s.answers_json || {}).forEach(function ([question, answer]) { %>
+                    <div><dt class="inline font-medium text-gray-700"><%= question %>:</dt>
+                    <dd class="inline text-gray-600"><%= answer === '' ? '(blank)' : answer %></dd></div>
+                  <% }); %>
+                </dl>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+</body>
+</html>
