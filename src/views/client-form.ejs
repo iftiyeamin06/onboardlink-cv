@@ -23,13 +23,13 @@
       <p class="mt-2 opacity-90">Please complete the steps below to get started with <%= page.agencyName %>.</p>
     </div>
 
-    <!-- Progress bar: filled as the client types/checks (Session 2 visual only) -->
+    <!-- Progress bar: filled as the client types/checks -->
     <div class="w-full bg-gray-200 h-2">
       <div id="progress-bar" class="accent-bg h-2 transition-all" style="width: 0%;"></div>
     </div>
     <p class="px-6 pt-3 text-xs text-gray-500"><span id="progress-text">0%</span> complete</p>
 
-    <!-- Dynamic form. POST handled by POST /api/submit/:token (Session 3). -->
+    <!-- Dynamic form. POST handled by POST /api/submit/:token. -->
     <form id="onboarding-form" action="/api/submit/<%= token %>" method="POST" class="p-6 pt-3 space-y-6">
 
       <% page.steps.forEach(function(step, index) { %>
@@ -113,7 +113,7 @@
 
   <script>
     // Progress = filled step inputs / all step inputs (deposit/video buttons excluded).
-    // Autosave to localStorage arrives in Session 3.
+    // Note: answers autosave to localStorage is on the roadmap.
     var form = document.getElementById('onboarding-form');
     var bar = document.getElementById('progress-bar');
     var text = document.getElementById('progress-text');
