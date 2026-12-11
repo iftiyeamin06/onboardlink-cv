@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Submissions — Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-system', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="bg-gray-50 min-h-screen py-8 px-4">
+<body class="bg-slate-50 min-h-screen py-8 px-4 font-sans">
 
   <main class="max-w-5xl mx-auto">
-    <h1 class="text-2xl font-bold text-gray-900 mb-1">Submissions</h1>
+    <h1 class="text-2xl font-bold text-slate-900 mb-1">Submissions</h1>
     <div class="flex items-center gap-4 mb-6">
-      <p class="text-sm text-gray-500">Signed in as <%= user.role %> (user #<%= user.userId %>). <a class="text-blue-600 hover:underline" href="/">Home</a></p>
-      <form action="/logout" method="POST"><button type="submit" class="rounded-lg bg-gray-900 px-3 py-1.5 text-sm font-semibold text-white hover:opacity-90">Log out</button></form>
+      <p class="text-sm text-slate-500">Signed in as <%= user.role %> (user #<%= user.userId %>). <a class="text-blue-600 hover:underline" href="/">Home</a></p>
+      <form action="/logout" method="POST"><button type="submit" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 active:scale-[0.98] transition-all duration-200">Log out</button></form>
     </div>
 
-    <div class="bg-white rounded-xl shadow overflow-x-auto">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] overflow-x-auto">
       <table class="w-full text-sm">
         <thead>
-          <tr class="border-b bg-gray-50 text-left text-gray-500">
+          <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
             <th class="px-4 py-3 font-medium">Submitted</th>
             <th class="px-4 py-3 font-medium">Client</th>
             <th class="px-4 py-3 font-medium">Agency</th>
@@ -27,32 +30,32 @@
             <th class="px-4 py-3 font-medium">Answers</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody class="divide-y divide-slate-100">
           <% if (!submissions.length) { %>
-            <tr><td colspan="6" class="px-4 py-6 text-center text-gray-500">No submissions yet. Submit the demo form at <a class="text-blue-600 hover:underline" href="/w/demo-client-token">/w/demo-client-token</a> first.</td></tr>
+            <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">No submissions yet. Submit the demo form at <a class="text-blue-600 hover:underline" href="/w/demo-client-token">/w/demo-client-token</a> first.</td></tr>
           <% } %>
           <% submissions.forEach(function (s) { %>
-            <tr class="border-b last:border-0 align-top">
-              <td class="px-4 py-3 whitespace-nowrap text-gray-500"><%= new Date(s.submitted_at).toLocaleString() %></td>
-              <td class="px-4 py-3 font-medium text-gray-800"><%= s.client_name %></td>
-              <td class="px-4 py-3 text-gray-600"><%= s.agency_name %></td>
-              <td class="px-4 py-3"><span class="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700"><%= s.status %></span></td>
+            <tr class="align-top">
+              <td class="px-4 py-3 whitespace-nowrap text-slate-500"><%= new Date(s.submitted_at).toLocaleString() %></td>
+              <td class="px-4 py-3 font-medium text-slate-800"><%= s.client_name %></td>
+              <td class="px-4 py-3 text-slate-600"><%= s.agency_name %></td>
+              <td class="px-4 py-3"><span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700"><%= s.status %></span></td>
               <td class="px-4 py-3">
                 <% if (s.email_status === 'sent') { %>
-                  <span class="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">Sent</span>
+                  <span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700">Sent</span>
                 <% } else if (s.email_status === 'pending') { %>
-                  <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">Pending</span>
+                  <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700">Pending</span>
                 <% } else if (s.email_status === 'failed') { %>
-                  <span class="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">Failed</span>
+                  <span class="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-700">Failed</span>
                 <% } else { %>
-                  <span class="text-gray-400">—</span>
+                  <span class="text-slate-400">—</span>
                 <% } %>
               </td>
               <td class="px-4 py-3">
                 <dl class="space-y-1">
                   <% Object.entries(s.answers_json || {}).forEach(function ([question, answer]) { %>
-                    <div><dt class="inline font-medium text-gray-700"><%= question %>:</dt>
-                    <dd class="inline text-gray-600"><%= answer === '' ? '(blank)' : answer %></dd></div>
+                    <div><dt class="inline font-medium text-slate-700"><%= question %>:</dt>
+                    <dd class="inline text-slate-600"><%= answer === '' ? '(blank)' : answer %></dd></div>
                   <% }); %>
                 </dl>
               </td>

@@ -1,6 +1,6 @@
 :root { --accent: #111827; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; color: #111827; background: #f9fafb; }
+body { margin: 0; font-family: 'Inter', system-ui, sans-serif; color: #0f172a; background: #f8fafb; }
 .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
 .brand { display: flex; align-items: center; gap: 12px; border-top: 4px solid var(--accent); padding-top: 16px; margin-bottom: 16px; }
 .brand img { max-height: 40px; }

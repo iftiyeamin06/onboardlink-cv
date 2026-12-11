@@ -6,8 +6,11 @@
   <meta name="description" content="OnboardLink — one link replaces the Drive folder, the Google Doc, and 14 DM threads. Client onboarding checklists for freelancers and small agencies.">
   <title>OnboardLink — Client onboarding in one link</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-system', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col antialiased">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased font-sans">
 
   <!-- Nav -->
   <header class="w-full max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
@@ -23,41 +26,44 @@
   <main class="flex-1 w-full max-w-6xl mx-auto px-6">
 
     <!-- Hero -->
-    <section class="text-center pt-10 pb-16 sm:pt-16 sm:pb-20">
+    <section class="relative overflow-hidden text-center pt-10 pb-16 sm:pt-16 sm:pb-20">
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle, rgb(148 163 184 / 0.22) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 35%, black 25%, transparent 72%); mask-image: radial-gradient(ellipse 75% 85% at 50% 35%, black 25%, transparent 72%);"></div>
+      <div class="relative">
       <span class="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold tracking-wide text-blue-700">FOR FREELANCERS &amp; SMALL AGENCIES</span>
       <h1 class="mt-6 text-5xl sm:text-6xl font-extrabold tracking-tight">OnboardLink</h1>
-      <p class="mt-6 text-xl sm:text-2xl text-gray-600 max-w-2xl mx-auto">One link replaces the Drive folder, the Google Doc, and 14 DM threads.</p>
+      <p class="mt-6 text-xl sm:text-2xl text-slate-600 max-w-2xl mx-auto">One link replaces the Drive folder, the Google Doc, and 14 DM threads.</p>
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="/w/demo-client-token" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-blue-600 px-8 py-3.5 text-base font-semibold text-white shadow-md hover:bg-blue-700 transition">Try the live demo →</a>
+        <a href="/w/demo-client-token" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-blue-600 px-8 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 active:scale-[0.98] transition-all duration-200">Try the live demo →</a>
         <a href="/login" class="inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-base font-semibold text-blue-700 hover:underline">Admin login</a>
       </div>
-      <p class="mt-4 text-sm text-gray-500">No sign-up needed to try the client form.</p>
+      <p class="mt-4 text-sm text-slate-500">No sign-up needed to try the client form.</p>
+      </div>
     </section>
 
     <!-- Features -->
     <section class="grid gap-6 md:grid-cols-3 pb-16">
-      <article class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] hover:-translate-y-1 hover:shadow-md transition-all duration-300 p-6">
         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
           <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 6h11M9 12h11M9 18h11M3 6l2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4"></path></svg>
         </div>
         <h2 class="mt-4 text-lg font-bold">Dynamic forms</h2>
-        <p class="mt-2 text-gray-600">Checklists render from a JSON schema — no code changes needed to customize a client's onboarding.</p>
+        <p class="mt-2 text-slate-600">Checklists render from a JSON schema — no code changes needed to customize a client's onboarding.</p>
       </article>
 
-      <article class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] hover:-translate-y-1 hover:shadow-md transition-all duration-300 p-6">
         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
           <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10zM9 12l2 2 4-4"></path></svg>
         </div>
         <h2 class="mt-4 text-lg font-bold">Secure &amp; multi-tenant</h2>
-        <p class="mt-2 text-gray-600">JWT authentication with strict per-agency data isolation, so every client's page and submissions stay separate.</p>
+        <p class="mt-2 text-slate-600">JWT authentication with strict per-agency data isolation, so every client's page and submissions stay separate.</p>
       </article>
 
-      <article class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] hover:-translate-y-1 hover:shadow-md transition-all duration-300 p-6">
         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
           <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
         </div>
         <h2 class="mt-4 text-lg font-bold">Reliable by design</h2>
-        <p class="mt-2 text-gray-600">A database outbox queues every notification with automatic retries — a dropped connection never loses a submission.</p>
+        <p class="mt-2 text-slate-600">A database outbox queues every notification with automatic retries — a dropped connection never loses a submission.</p>
       </article>
     </section>
 
@@ -68,17 +74,17 @@
         <li>
           <span class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">1</span>
           <h3 class="mt-3 font-semibold">Agency creates a page</h3>
-          <p class="mt-1 text-sm text-gray-600">Pick a template — questions, asset links, approvals, deposit button.</p>
+          <p class="mt-1 text-sm text-slate-600">Pick a template — questions, asset links, approvals, deposit button.</p>
         </li>
         <li>
           <span class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">2</span>
           <h3 class="mt-3 font-semibold">Client fills the checklist</h3>
-          <p class="mt-1 text-sm text-gray-600">One branded link, no account needed, progress tracked as they go.</p>
+          <p class="mt-1 text-sm text-slate-600">One branded link, no account needed, progress tracked as they go.</p>
         </li>
         <li>
           <span class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">3</span>
           <h3 class="mt-3 font-semibold">Agency gets the submission</h3>
-          <p class="mt-1 text-sm text-gray-600">Answers land in the dashboard and a notification is sent automatically.</p>
+          <p class="mt-1 text-sm text-slate-600">Answers land in the dashboard and a notification is sent automatically.</p>
         </li>
       </ol>
     </section>
@@ -86,9 +92,9 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-gray-200 bg-white">
-    <div class="w-full max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-500">
-      <p><span class="font-semibold text-gray-700">OnboardLink</span> · Node · Express · PostgreSQL · EJS · JWT</p>
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="w-full max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+      <p><span class="font-semibold text-slate-700">OnboardLink</span> · Node · Express · PostgreSQL · EJS · JWT</p>
       <a href="https://github.com/iftiyeamin06/onboardlink-cv" target="_blank" rel="noopener" class="font-semibold text-blue-700 hover:underline">View source on GitHub →</a>
     </div>
   </footer>

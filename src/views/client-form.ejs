@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %></title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-system', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* Agency accent colour injected from the database */
     .accent-bg { background-color: <%= page.accentColor %>; }
@@ -12,9 +15,9 @@
     .accent-border { border-color: <%= page.accentColor %>; }
   </style>
 </head>
-<body class="bg-gray-50 min-h-screen py-8 px-4">
+<body class="bg-slate-50 min-h-screen py-8 px-4 font-sans">
 
-  <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+  <div class="max-w-2xl mx-auto bg-white rounded-xl border border-slate-200 shadow-[0_10px_40px_-12px_rgba(6,81,237,0.15)] overflow-hidden">
 
     <!-- Header -->
     <div class="accent-bg text-white p-6">
@@ -24,39 +27,39 @@
     </div>
 
     <!-- Progress bar: filled as the client types/checks -->
-    <div class="w-full bg-gray-200 h-2">
+    <div class="w-full bg-slate-200 h-2">
       <div id="progress-bar" class="accent-bg h-2 transition-all" style="width: 0%;"></div>
     </div>
-    <p class="px-6 pt-3 text-xs text-gray-500"><span id="progress-text">0%</span> complete</p>
+    <p class="px-6 pt-3 text-xs text-slate-500"><span id="progress-text">0%</span> complete</p>
 
     <!-- Dynamic form. POST handled by POST /api/submit/:token. -->
     <form id="onboarding-form" action="/api/submit/<%= token %>" method="POST" class="p-6 pt-3 space-y-6">
 
       <% page.steps.forEach(function(step, index) { %>
-        <div class="border-b border-gray-100 pb-6 last:border-0">
+        <div class="border-b border-slate-100 pb-6 last:border-0">
 
-          <span class="block text-sm font-semibold text-gray-800 mb-1" id="lbl_<%= step.id %>">
+          <span class="block text-sm font-semibold text-slate-800 mb-1" id="lbl_<%= step.id %>">
             <%= index + 1 %>. <%= step.title %>
             <% if (step.required) { %> <span class="text-red-500">*</span> <% } %>
           </span>
           <% if (step.help) { %>
-            <p class="text-xs text-gray-500 mb-3"><%= step.help %></p>
+            <p class="text-xs text-slate-500 mb-3"><%= step.help %></p>
           <% } %>
 
           <% if (step.type === 'short_text') { %>
             <input type="text" name="step_<%= step.id %>" aria-labelledby="lbl_<%= step.id %>"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+              class="w-full px-4 py-2 border border-slate-200 rounded-lg shadow-sm placeholder-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200"
               placeholder="Your answer..." <%= step.required ? 'required' : '' %>>
 
           <% } else if (step.type === 'long_text') { %>
             <textarea name="step_<%= step.id %>" rows="4" aria-labelledby="lbl_<%= step.id %>"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+              class="w-full px-4 py-2 border border-slate-200 rounded-lg shadow-sm placeholder-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200"
               placeholder="Type your details here..." <%= step.required ? 'required' : '' %>></textarea>
 
           <% } else if (step.type === 'link' && step.url) { %>
             <!-- Preset link (welcome video, kickoff booking): open it, nothing to type -->
             <a href="<%= step.url %>" target="_blank" rel="noopener"
-              class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white accent-bg hover:opacity-90 transition shadow-sm">
+              class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white accent-bg shadow-md shadow-blue-500/20 hover:opacity-90 active:scale-[0.98] transition-all duration-200">
               Open link
               <svg class="ml-2 -mr-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
             </a>
@@ -64,38 +67,38 @@
           <% } else if (step.type === 'link') { %>
             <!-- Paste-a-link (Drive folder, socials): the client supplies the URL -->
             <input type="url" name="step_<%= step.id %>" aria-labelledby="lbl_<%= step.id %>"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+              class="w-full px-4 py-2 border border-slate-200 rounded-lg shadow-sm placeholder-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200"
               placeholder="https://..." <%= step.required ? 'required' : '' %>>
 
           <% } else if (step.type === 'task') { %>
             <div class="flex items-center mt-2">
               <input type="checkbox" name="step_<%= step.id %>" value="completed" id="chk_<%= step.id %>"
-                class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500" <%= step.required ? 'required' : '' %>>
-              <label for="chk_<%= step.id %>" class="ml-2 text-gray-700">I have completed this task.</label>
+                class="w-5 h-5 text-blue-600 border-slate-300 rounded focus:ring-blue-500/30 transition-all duration-200" <%= step.required ? 'required' : '' %>>
+              <label for="chk_<%= step.id %>" class="ml-2 text-slate-700">I have completed this task.</label>
             </div>
 
           <% } else if (step.type === 'acknowledge') { %>
-            <div class="flex items-start mt-2 bg-blue-50 p-3 rounded-lg">
+            <div class="flex items-start mt-2 bg-blue-50 border border-blue-100 p-3 rounded-lg">
               <input type="checkbox" name="step_<%= step.id %>" value="acknowledged" id="ack_<%= step.id %>"
-                class="mt-1 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500" <%= step.required ? 'required' : '' %>>
-              <label for="ack_<%= step.id %>" class="ml-3 text-sm text-gray-700"><%= step.content || 'I acknowledge and agree to the above.' %></label>
+                class="mt-1 w-5 h-5 text-blue-600 border-slate-300 rounded focus:ring-blue-500/30 transition-all duration-200" <%= step.required ? 'required' : '' %>>
+              <label for="ack_<%= step.id %>" class="ml-3 text-sm text-slate-700"><%= step.content || 'I acknowledge and agree to the above.' %></label>
             </div>
 
           <% } else if (step.type === 'deposit') { %>
             <% if (step.url) { %>
               <a href="<%= step.url %>" target="_blank" rel="noopener"
-                class="inline-flex items-center justify-center w-full px-4 py-3 border border-transparent text-base font-medium rounded-md text-white accent-bg hover:opacity-90 transition shadow-sm">
+                class="inline-flex items-center justify-center w-full px-4 py-3 border border-transparent text-base font-medium rounded-md text-white accent-bg shadow-md shadow-blue-500/20 hover:opacity-90 active:scale-[0.98] transition-all duration-200">
                 Pay deposit
                 <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
               </a>
             <% } else { %>
-              <p class="text-sm text-gray-500">Payment link coming from <%= page.agencyName %> soon.</p>
+              <p class="text-sm text-slate-500">Payment link coming from <%= page.agencyName %> soon.</p>
             <% } %>
 
           <% } else { %>
             <!-- Unknown/future type: safe text fallback instead of dropping the step -->
             <textarea name="step_<%= step.id %>" rows="3" aria-labelledby="lbl_<%= step.id %>"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none transition"
+              class="w-full px-4 py-2 border border-slate-200 rounded-lg shadow-sm placeholder-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200"
               placeholder="Your answer..." <%= step.required ? 'required' : '' %>></textarea>
           <% } %>
 
@@ -103,7 +106,7 @@
       <% }); %>
 
       <div class="pt-4">
-        <button type="submit" class="w-full accent-bg text-white font-bold py-3 px-4 rounded-lg shadow-md hover:opacity-90 transition duration-200">
+        <button type="submit" class="w-full accent-bg text-white font-bold py-3 px-4 rounded-lg shadow-md shadow-blue-500/20 hover:opacity-90 active:scale-[0.98] transition-all duration-200">
           Submit Onboarding
         </button>
       </div>
